@@ -1,6 +1,7 @@
 .vscode
 training_checkpoints
 label_classes.txt
+reports/saved_models/model.safetensors
 reports/saved_models/
 *.safetensors
 *.pth
