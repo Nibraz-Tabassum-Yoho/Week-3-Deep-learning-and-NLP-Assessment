@@ -1,5 +1,0 @@
-Regularisation notes:
-
-- Dropout: randomly disables a fraction of activations during training, reducing co-adaptation and overfitting.
-- BatchNorm: normalises layer activations within a mini-batch and learns scale/shift parameters, often stabilising training.
-- Early stopping: monitors validation performance and stops when it no longer improves, restoring the best checkpoint.
