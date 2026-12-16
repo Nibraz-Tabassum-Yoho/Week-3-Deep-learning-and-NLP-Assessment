@@ -1,0 +1,2 @@
+Model,Accuracy,Macro_f1,Training_time_seconds,Inference_time_ms_per_sample
+DistilBERT,1.0,1.0,108.90018369999598,12.32092222239266
