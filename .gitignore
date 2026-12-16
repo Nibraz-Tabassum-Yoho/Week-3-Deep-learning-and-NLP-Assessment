@@ -1,3 +1,17 @@
 .vscode
 training_checkpoints
 label_classes.txt
+reports/saved_models/
+*.safetensors
+*.pth
+*.pt
+*.bin
+
+__pycache__/
+*.pyc
+
+.ipynb_checkpoints/
+
+venv/
+.venv/
+.env
