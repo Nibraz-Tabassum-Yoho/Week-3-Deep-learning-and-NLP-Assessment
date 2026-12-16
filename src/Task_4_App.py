@@ -6,10 +6,6 @@ from pydantic import BaseModel, Field
 from transformers import pipeline
 
 
-# ==========================================
-# 1. PROJECT PATHS
-# ==========================================
-
 # Task_4_App.py is inside src/
 # parent = src/
 # parent.parent = project root
@@ -20,10 +16,6 @@ MODEL_DIR = BASE_DIR / "reports" / "saved_models"
 print("Project directory:", BASE_DIR)
 print("Model directory:", MODEL_DIR)
 
-
-# ==========================================
-# 2. REQUEST AND RESPONSE MODELS
-# ==========================================
 
 class PredictRequest(BaseModel):
     text: str = Field(
@@ -38,16 +30,8 @@ class PredictResponse(BaseModel):
     confidence: float
 
 
-# ==========================================
-# 3. GLOBAL CLASSIFIER
-# ==========================================
-
 classifier = None
 
-
-# ==========================================
-# 4. LOAD TRAINED MODEL
-# ==========================================
 
 def load_classifier():
     global classifier
@@ -78,9 +62,6 @@ def load_classifier():
     print("Classification model loaded successfully!")
 
 
-# ==========================================
-# 5. FASTAPI LIFESPAN
-# ==========================================
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -97,9 +78,7 @@ async def lifespan(app: FastAPI):
     print("Application shutdown completed.")
 
 
-# ==========================================
-# 6. INITIALIZE FASTAPI
-# ==========================================
+
 
 app = FastAPI(
     title="Customer Feedback Classifier",
@@ -113,7 +92,7 @@ app = FastAPI(
 
 
 # ==========================================
-# 7. HOME ROUTE - REDIRECT TO DOCS
+#  HOME ROUTE - REDIRECT TO DOCS
 # ==========================================
 
 @app.get("/", include_in_schema=False)
@@ -122,7 +101,7 @@ def root():
 
 
 # ==========================================
-# 8. HEALTH CHECK
+#  HEALTH CHECK
 # ==========================================
 
 @app.get("/health")
@@ -135,7 +114,7 @@ def health_check():
 
 
 # ==========================================
-# 9. PREDICTION ROUTE
+#  PREDICTION ROUTE
 # ==========================================
 
 @app.post("/predict", response_model=PredictResponse)
@@ -174,10 +153,6 @@ def predict(request: PredictRequest):
             detail=f"Prediction failed: {str(error)}"
         )
 
-
-# ==========================================
-# 10. RUN APPLICATION DIRECTLY
-# ==========================================
 
 if __name__ == "__main__":
 
