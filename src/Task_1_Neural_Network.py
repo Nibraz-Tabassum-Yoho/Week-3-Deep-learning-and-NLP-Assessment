@@ -69,6 +69,13 @@ if __name__ == "__main__":
     print("softmax([2.0, 1.0, 0.1]) =", np.round(softmax([2.0, 1.0, 0.1]), 3))
     predictions, losses = train_xor(lr=0.5, epochs=5000)
     print("\nXOR predictions after training:", np.round(predictions, 3))
+    # Hand derivative: L = (w*x + b - t)^2
+    # dL/dw = 2*(wx+b-t)*x = -32; dL/db = 2*(wx+b-t) = -16.
+    w = torch.tensor(1.0, requires_grad=True)
+    b = torch.tensor(0.0, requires_grad=True)
+    loss = (w * 2 + b - 10) ** 2
+    loss.backward()
+    print("\nAutograd: w.grad =", w.grad.item(), "b.grad =", b.grad.item())
     print("\nXOR classes:", (predictions >= 0.5).astype(int))
     if losses:
         plt.plot(losses)
@@ -92,13 +99,7 @@ if __name__ == "__main__":
     plt.show()
     plt.close()
 
-    # Hand derivative: L = (w*x + b - t)^2
-    # dL/dw = 2*(wx+b-t)*x = -32; dL/db = 2*(wx+b-t) = -16.
-    w = torch.tensor(1.0, requires_grad=True)
-    b = torch.tensor(0.0, requires_grad=True)
-    loss = (w * 2 + b - 10) ** 2
-    loss.backward()
-    print("\nAutograd: w.grad =", w.grad.item(), "b.grad =", b.grad.item())
+    
 
 
 """
