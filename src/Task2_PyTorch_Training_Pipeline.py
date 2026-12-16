@@ -379,12 +379,6 @@ def main():
 
     })
 
-    history_df.to_csv(
-        DATA / "Task_2_training_history.csv",
-        index=False
-    )
-
-
     # =================================================
     # 14. SAVE MODEL COMPARISON
     # =================================================
