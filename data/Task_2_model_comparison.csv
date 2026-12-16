@@ -1,0 +1,2 @@
+MLP_test_accuracy,reloaded_test_accuracy,logistic_regression_test_accuracy,best_validation_accuracy,best_epoch
+0.9651162790697675,0.9651162790697675,0.9883720930232558,0.9764705882352941,9
